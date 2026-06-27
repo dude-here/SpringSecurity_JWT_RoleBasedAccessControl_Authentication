@@ -1,0 +1,5 @@
+package com.jwt.rbac.controller;
+
+public class ProfileController {
+
+}

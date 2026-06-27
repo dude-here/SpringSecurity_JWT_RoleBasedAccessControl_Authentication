@@ -1,0 +1,18 @@
+package com.jwt.rbac.exception;
+
+import org.springframework.http.HttpStatus;
+
+import org.springframework.web.bind.annotation.*;
+
+import com.jwt.rbac.dto.ApiResponse;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+	@ExceptionHandler(BusinessException.class)
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	public ApiResponse<String> handleBusinessException(BusinessException ex) {
+
+		return ApiResponse.<String>builder().success(false).message(ex.getMessage()).build();
+	}
+}

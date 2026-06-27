@@ -1,0 +1,12 @@
+package com.jwt.rbac.service1;
+
+import com.jwt.rbac.dto.GenerateOtpRequest;
+import com.jwt.rbac.dto.LoginResponse;
+import com.jwt.rbac.dto.VerifyOtpRequest;
+
+public interface OtpService {
+
+	void generateOtp(GenerateOtpRequest request);
+
+	LoginResponse verifyOtp(VerifyOtpRequest request);
+}

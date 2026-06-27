@@ -1,0 +1,5 @@
+package com.jwt.rbac.exception;
+
+public class BusinessException {
+
+}

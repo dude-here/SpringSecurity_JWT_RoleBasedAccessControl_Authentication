@@ -1,0 +1,9 @@
+package com.jwt.rbac.dto;
+
+@Data
+public class VerifyOtpRequest {
+
+    private String username;
+
+    private String otp;
+}

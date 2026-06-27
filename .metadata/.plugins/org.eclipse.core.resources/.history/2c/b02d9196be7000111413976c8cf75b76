@@ -1,0 +1,14 @@
+package com.jwt.rbac.service1.impl;
+
+@Service
+@Slf4j
+public class Msg91SmsService implements SmsService {
+
+	@Override
+	public void sendOtp(String mobileNumber, String otp) {
+
+		log.info("Sending OTP {} to mobile {}", otp, mobileNumber);
+
+		// Actual API call here
+	}
+}

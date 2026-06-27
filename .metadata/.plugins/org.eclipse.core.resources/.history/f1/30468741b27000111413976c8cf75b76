@@ -1,0 +1,6 @@
+package com.jwt.rbac.service1;
+
+public interface AuthService {
+
+	LoginResponse login(LoginRequest request);
+}

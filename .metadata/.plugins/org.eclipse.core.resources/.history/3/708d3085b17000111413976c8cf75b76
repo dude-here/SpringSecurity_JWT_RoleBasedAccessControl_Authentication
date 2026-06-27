@@ -1,0 +1,5 @@
+package com.jwt.rbac.service1;
+
+public class AuthService {
+
+}

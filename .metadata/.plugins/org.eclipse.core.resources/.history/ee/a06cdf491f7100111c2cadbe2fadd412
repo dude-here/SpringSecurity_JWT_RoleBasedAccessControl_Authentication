@@ -1,0 +1,76 @@
+package com.jwt.rbac.service1.impl;
+
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import com.jwt.rbac.constants.AppConstants;
+import com.jwt.rbac.dto.LoginRequest;
+import com.jwt.rbac.dto.LoginResponse;
+import com.jwt.rbac.dto.RegisterRequest;
+import com.jwt.rbac.entity.User;
+import com.jwt.rbac.enums.Role;
+import com.jwt.rbac.exception.BusinessException;
+import com.jwt.rbac.jwt.JwtUtil;
+import com.jwt.rbac.repository.UserRepository;
+import com.jwt.rbac.security.CustomUserDetails;
+import com.jwt.rbac.security.CustomUserDetailsService;
+import com.jwt.rbac.service1.AuthService;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
+public class AuthServiceImpl implements AuthService {
+
+    private final UserRepository userRepository;
+
+    private final PasswordEncoder passwordEncoder;
+
+    @Override
+    public void registerCustomer(RegisterRequest request) {
+
+        register(request, Role.ROLE_CUSTOMER);
+
+    }
+
+    @Override
+    public void registerAdmin(RegisterRequest request) {
+
+        register(request, Role.ROLE_ADMIN);
+
+    }
+
+    private void register(RegisterRequest request,
+                          Role role) {
+
+        if (userRepository.existsByEmail(request.getEmail())) {
+
+            throw new BusinessException(
+                    AppConstants.EMAIL_ALREADY_EXISTS);
+
+        }
+
+        User user = new User();
+
+        user.setName(request.getName());
+
+        user.setEmail(request.getEmail());
+
+        user.setPassword(
+                passwordEncoder.encode(
+                        request.getPassword()));
+
+        user.setRole(role);
+
+        userRepository.save(user);
+
+        log.info("User registered successfully : {}",
+                request.getEmail());
+
+    }
+
+}

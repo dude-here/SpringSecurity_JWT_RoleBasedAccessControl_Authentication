@@ -1,0 +1,86 @@
+package com.jwt.rbac.service1.impl;
+
+import lombok.RequiredArgsConstructor;
+
+import lombok.extern.slf4j.Slf4j;
+
+import org.springframework.stereotype.Service;
+
+import com.jwt.rbac.dto.GenerateOtpRequest;
+import com.jwt.rbac.dto.LoginResponse;
+import com.jwt.rbac.dto.VerifyOtpRequest;
+import com.jwt.rbac.entity.OtpDetail;
+import com.jwt.rbac.entity.User;
+import com.jwt.rbac.exception.BusinessException;
+import com.jwt.rbac.jwt.JwtUtil;
+import com.jwt.rbac.repository.OtpRepository;
+import com.jwt.rbac.repository.UserRepository;
+import com.jwt.rbac.security.CustomUserDetails;
+import com.jwt.rbac.service1.OtpService;
+import com.jwt.rbac.service1.SmsService;
+
+import java.time.LocalDateTime;
+
+import java.util.concurrent.ThreadLocalRandom;
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
+public class OtpServiceImpl implements OtpService {
+
+	private final UserRepository userRepository;
+
+	private final OtpRepository otpRepository;
+
+	private final JwtUtil jwtUtil;
+	
+	private final SmsService smsService;
+
+	@Override
+	public void generateOtp(GenerateOtpRequest request) {
+
+		User user = userRepository.findByUsername(request.getUsername())
+				.orElseThrow(() -> new BusinessException("User Not Found"));
+
+		String otp = String.valueOf(ThreadLocalRandom.current().nextInt(100000, 999999));
+
+		OtpDetail otpDetail = OtpDetail.builder().userId(user.getId()).otp(otp).verified(false)
+				.expiryTime(LocalDateTime.now().plusMinutes(5)).build();
+
+		otpRepository.save(otpDetail);
+
+		log.info("Generated OTP {} for user {}", otp, user.getUsername());
+	}
+
+	@Override
+	public LoginResponse verifyOtp(VerifyOtpRequest request) {
+
+		User user = userRepository.findByUsername(request.getUsername())
+				.orElseThrow(() -> new BusinessException("User Not Found"));
+
+		OtpDetail otpDetail = otpRepository.findTopByUserIdOrderByIdDesc(user.getId())
+				.orElseThrow(() -> new BusinessException("OTP Not Found"));
+
+		if (!otpDetail.getOtp().equals(request.getOtp())) {
+
+			throw new BusinessException("Invalid OTP");
+		}
+
+		if (LocalDateTime.now().isAfter(otpDetail.getExpiryTime())) {
+
+			throw new BusinessException("OTP Expired");
+		}
+
+		otpDetail.setVerified(true);
+
+		otpRepository.save(otpDetail);
+
+		CustomUserDetails userDetails = new CustomUserDetails(user.getId(), user.getUsername(), user.getEmail(),
+				user.getPassword(), user.getRole().name());
+
+		String token = jwtUtil.generateToken(userDetails);
+
+		return LoginResponse.builder().token(token).userId(user.getId()).username(user.getUsername())
+				.email(user.getEmail()).role(user.getRole().name()).build();
+	}
+}

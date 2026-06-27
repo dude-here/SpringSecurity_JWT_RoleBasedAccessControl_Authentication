@@ -1,0 +1,5 @@
+package com.jwt.rbac.repository;
+
+public interface OtpRepository {
+
+}

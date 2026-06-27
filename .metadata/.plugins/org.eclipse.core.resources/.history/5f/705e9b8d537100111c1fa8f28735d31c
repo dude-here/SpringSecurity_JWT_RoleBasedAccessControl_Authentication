@@ -1,0 +1,8 @@
+package com.jwt.rbac.security;
+
+public class Snippet {
+	public static void main(String[] args) {
+		JwtAuthenticationEntryPoint
+	}
+}
+

@@ -1,0 +1,12 @@
+package com.jwt.rbac.repository;
+
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.jwt.rbac.entity.OtpDetail;
+
+public interface OtpRepository extends JpaRepository<OtpDetail, Long> {
+
+	Optional<OtpDetail> findTopByUserIdOrderByIdDesc(Long userId);
+}

@@ -1,0 +1,12 @@
+package com.jwt.rbac.controller;
+
+@Controller
+@RequiredArgsConstructor
+public class HomeController {
+
+    @GetMapping("/login-page")
+    public String loginPage() {
+
+        return "login";
+    }
+}

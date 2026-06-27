@@ -1,0 +1,16 @@
+package com.jwt.rbac.constants;
+
+public final class AppConstants {
+
+    private AppConstants() {
+    }
+
+    public static final String USER_REGISTERED =
+            "User Registered Successfully";
+
+    public static final String USERNAME_EXISTS =
+            "Username already exists";
+
+    public static final String EMAIL_EXISTS =
+            "Email already exists";
+}

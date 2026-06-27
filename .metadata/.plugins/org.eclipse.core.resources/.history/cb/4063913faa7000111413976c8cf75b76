@@ -1,0 +1,5 @@
+package com.jwt.rbac.enums;
+
+public enum Role {
+
+}

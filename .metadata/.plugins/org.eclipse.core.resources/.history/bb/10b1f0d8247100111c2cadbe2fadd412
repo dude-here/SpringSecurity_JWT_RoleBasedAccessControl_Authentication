@@ -1,0 +1,57 @@
+package com.jwt.rbac.service1.impl;
+
+import lombok.RequiredArgsConstructor;
+
+import lombok.extern.slf4j.Slf4j;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import com.jwt.rbac.dto.RegisterRequest;
+import com.jwt.rbac.dto.RegisterResponse;
+import com.jwt.rbac.entity.User;
+import com.jwt.rbac.enums.Role;
+import com.jwt.rbac.exception.BusinessException;
+import com.jwt.rbac.repository.UserRepository;
+import com.jwt.rbac.service1.UserService;
+
+import java.time.LocalDateTime;
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
+public class UserServiceImpl implements UserService {
+
+	private final UserRepository userRepository;
+
+	private final PasswordEncoder passwordEncoder;
+
+	@Override
+	public RegisterResponse register(RegisterRequest request) {
+
+		log.info("Registration started for username : {}", request.getUsername());
+
+		if (userRepository.existsByUsername(request.getUsername())) {
+
+			throw new BusinessException("Username already exists");
+		}
+
+		if (userRepository.existsByEmail(request.getEmail())) {
+
+			throw new BusinessException("Email already exists");
+		}
+
+		User user = User.builder().username(request.getUsername()).email(request.getEmail()).mobileNumber(request.getMobileNumber())
+				.password(passwordEncoder.encode(request.getPassword()))
+				.role(Role.valueOf(request.getRole().toUpperCase())).enabled(true)
+				.createdAt(LocalDateTime.now()).updatedAt(LocalDateTime.now()).build();
+
+		userRepository.save(user);
+
+		log.info("User registered successfully : {}", user.getUsername());
+
+		return RegisterResponse.builder().userId(user.getId()).username(user.getUsername()).email(user.getEmail()).mobileNumber(
+			    user.getMobileNumber())
+				.role(user.getRole().name()).build();
+	}
+}

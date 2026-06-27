@@ -1,0 +1,12 @@
+package com.jwt.rbac.controller;
+
+@RestController
+@RequestMapping("/api/admin")
+public class AdminController {
+
+    @GetMapping("/profile")
+    public String profile() {
+
+        return "Admin Profile";
+    }
+}

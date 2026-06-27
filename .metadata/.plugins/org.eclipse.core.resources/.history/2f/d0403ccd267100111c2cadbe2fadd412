@@ -1,0 +1,9 @@
+package com.jwt.rbac.service1.impl;
+
+import com.jwt.rbac.dto.ProfileResponse;
+
+public interface ProfileService {
+
+    ProfileResponse getProfile();
+
+}

@@ -1,0 +1,6 @@
+package com.jwt.rbac.service1;
+
+public interface SmsService {
+
+	void sendOtp(String mobileNumber, String otp);
+}

@@ -1,0 +1,40 @@
+spring.application.name=jwt-rbac
+
+jwt.secret=MyVerySecretKeyForJwtAuthentication123456789
+jwt.expiration=3600000
+
+# ==========================
+# SERVER CONFIG
+# ==========================
+server.port=8081
+
+# ==========================
+# DATABASE CONFIG
+# ==========================
+spring.datasource.url=jdbc:mysql://localhost:3306/auth_db
+spring.datasource.username=root
+spring.datasource.password=jaydevrathod123
+
+# ==========================
+# JPA CONFIG
+# ==========================
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+# ==========================
+# JSP CONFIG
+# ==========================
+spring.mvc.view.prefix=/WEB-INF/jsp/
+spring.mvc.view.suffix=.jsp
+
+# ==========================
+# JWT CONFIG
+# ==========================
+jwt.secret=MyVerySecretKeyForJwtAuthentication123456789
+jwt.expiration=3600000
+
+# ==========================
+# LOGGING CONFIG
+# ==========================
+logging.level.root=INFO
+logging.level.com.company.auth=DEBUG

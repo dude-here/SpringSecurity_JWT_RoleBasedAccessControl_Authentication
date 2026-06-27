@@ -1,0 +1,21 @@
+<%@ page contentType="text/html;charset=UTF-8" %>
+
+<html>
+
+<body>
+
+<h2>Customer Home</h2>
+
+Username : ${username}
+
+<br/>
+
+Email : ${email}
+
+<br/>
+
+Role : ${role}
+
+</body>
+
+</html>

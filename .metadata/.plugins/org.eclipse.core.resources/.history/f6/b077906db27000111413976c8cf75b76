@@ -1,0 +1,38 @@
+package com.jwt.rbac.service1.impl;
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
+public class AuthServiceImpl implements AuthService {
+
+	private final AuthenticationManager authenticationManager;
+
+	private final JwtUtil jwtUtil;
+
+	private final CustomUserDetailsService userDetailsService;
+
+	@Override
+	public LoginResponse login(LoginRequest request) {
+
+		log.info("Login started for {}", request.getUsername());
+
+		authenticationManager.authenticate(
+
+				new UsernamePasswordAuthenticationToken(
+
+						request.getUsername(),
+
+						request.getPassword()));
+
+		CustomUserDetails userDetails =
+
+				(CustomUserDetails) userDetailsService.loadUserByUsername(request.getUsername());
+
+		String token = jwtUtil.generateToken(userDetails);
+
+		log.info("JWT generated for {}", request.getUsername());
+
+		return LoginResponse.builder().token(token).userId(userDetails.getUserId()).username(userDetails.getUsername())
+				.email(userDetails.getEmail()).role(userDetails.getRole()).build();
+	}
+}

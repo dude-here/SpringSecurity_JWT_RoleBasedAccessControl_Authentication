@@ -1,0 +1,9 @@
+package com.jwt.rbac.service1;
+
+import com.jwt.rbac.dto.LoginRequest;
+import com.jwt.rbac.dto.LoginResponse;
+
+public interface AuthService {
+
+	LoginResponse login(LoginRequest request);
+}

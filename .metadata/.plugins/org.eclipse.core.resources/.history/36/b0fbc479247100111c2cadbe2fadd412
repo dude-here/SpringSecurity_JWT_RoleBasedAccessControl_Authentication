@@ -1,0 +1,11 @@
+package com.jwt.rbac.service1;
+
+import com.jwt.rbac.dto.RegisterRequest;
+
+public interface AuthService {
+
+    void registerCustomer(RegisterRequest request);
+
+    void registerAdmin(RegisterRequest request);
+
+}

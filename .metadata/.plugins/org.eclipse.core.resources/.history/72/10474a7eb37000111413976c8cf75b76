@@ -1,0 +1,4 @@
+spring.application.name=jwt-rbac
+
+jwt.secret=MyVerySecretKeyForJwtAuthentication123456789
+jwt.expiration=3600000
